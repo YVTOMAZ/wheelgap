@@ -227,7 +227,8 @@ On each run of a pull request:
 ![The same comment after the pull request is fixed, edited in place to say Resolved.](images/ci-gate-comment-resolved.png)
 
 Screenshots come from [this pull request](https://github.com/YVTOMAZ/wheelgap-ci-gate-demo/pull/2) in a public demo
-repository, checked with `-p 3.15 -t linux-x86_64,linux-aarch64,musl-aarch64`, so its fix differs from the example below.
+repository, checked by wheelgap 0.15.0 with `-p 3.15 -t linux-x86_64,linux-aarch64,musl-aarch64`. Its `pyproject.toml`
+pins `pyyaml==6.0.3`, so the fix names that edit; the example below has no `pyproject.toml`, so its wording differs.
 
 For a pull request that adds `pyyaml==6.0.3` to a `uv.lock`, checked on Python 3.15 (from
 `tests/fixtures/actioncompare` in this repository, with made-up commits), the comment reads:
