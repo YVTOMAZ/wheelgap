@@ -170,6 +170,26 @@ summary for the comparison, and can comment on the pull request.
 
 ### A low-noise pull request gate {#pr-gate}
 
+```yaml
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write  # only for comment: true
+jobs:
+  wheels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the base branch's lockfile is read from git
+          persist-credentials: false
+      - uses: wheelgap/wheelgap@v0.15.0
+        with:
+          args: uv.lock -p 3.13 -t linux-x86_64,linux-aarch64,musl-aarch64
+          compare-to: base
+          comment: true
+```
+
 With `compare-to: base` and `comment: true`, the Action is a pull request gate that stays quiet
 until a pull request makes something worse, and then says how to fix it. That's mostly a dependency bump from
 Renovate or Dependabot that drops a wheel the old version had, or a new package that would build from source:
@@ -219,6 +239,12 @@ On each run of a pull request:
 - **One comment, edited in place.** The first run that finds something worse posts one comment; every later run edits
   that comment, never posting another. When a later push fixes it, the comment is edited to say
   **Resolved.** When nothing got worse and there's no comment yet, nothing is posted.
+
+![The wheelgap comment on a pull request: a table listing pyyaml 6.0.3 as a new package that builds from source on linux-x86_64, linux-aarch64 and musl-aarch64, with the fix](images/ci-gate-comment.png)
+
+![The same comment after the pull request is fixed, edited in place to say Resolved.](images/ci-gate-comment-resolved.png)
+
+Screenshots come from [this pull request](https://github.com/YVTOMAZ/wheelgap-ci-gate-demo/pull/2) in a public fork.
 
 For a pull request that adds `pyyaml==6.0.3` to a `uv.lock`, checked on Python 3.15 (from
 `tests/fixtures/actioncompare` in this repository, with made-up commits), the comment reads:
