@@ -472,6 +472,33 @@ Windows, double the backslashes in JSON: `"C:\\Users\\you\\.local\\bin\\uvx.exe"
 `~/.config/Claude/logs` (Linux). Docs:
 [Connect to local MCP servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
 
+## Cline
+
+The Cline CLI reads `~/.cline/data/settings/cline_mcp_settings.json`
+(`CLINE_MCP_SETTINGS_PATH` overrides it). Add the entry with:
+
+```bash
+cline mcp add wheelgap --yes -- uvx --from wheelgap wheelgap-mcp
+```
+
+It writes this entry to `mcpServers`:
+
+```json
+{
+  "mcpServers": {
+    "wheelgap": {
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": ["--from", "wheelgap", "wheelgap-mcp"]
+      }
+    }
+  }
+}
+```
+
+Docs: [Cline MCP](https://github.com/cline/cline/blob/main/docs/mcp/mcp-overview.mdx).
+
 ## Try it
 
 Open a project that has a `uv.lock` and ask:
